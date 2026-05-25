@@ -1,0 +1,99 @@
+---
+---
+
+<nav
+  id="nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="font-serif text-2xl font-semibold tracking-tight text-text">
+      Nexo<span class="text-gold">.</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a
+        href="#servicios"
+        class="text-sm font-medium text-muted hover:text-text transition-colors duration-200 tracking-wide"
+      >
+        Servicios
+      </a>
+      <a
+        href="#proceso"
+        class="text-sm font-medium text-muted hover:text-text transition-colors duration-200 tracking-wide"
+      >
+        Proceso
+      </a>
+      <a
+        href="#contacto"
+        class="text-sm font-medium text-muted hover:text-text transition-colors duration-200 tracking-wide"
+      >
+        Contacto
+      </a>
+    </div>
+
+    <!-- CTA -->
+    <a
+      href="#contacto"
+      class="hidden md:inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-text border border-border-color hover:border-gold-dim hover:text-gold transition-all duration-200 tracking-wide"
+    >
+      Hablemos
+    </a>
+
+    <!-- Mobile menu button -->
+    <button
+      id="menu-toggle"
+      class="md:hidden flex flex-col gap-1.5 p-2"
+      aria-label="Abrir menú"
+    >
+      <span class="block w-5 h-px bg-text transition-all duration-200"></span>
+      <span class="block w-5 h-px bg-text transition-all duration-200"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-surface border-t border-border-color"
+  >
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
+      <a href="#servicios" class="text-sm font-medium text-muted hover:text-text transition-colors tracking-wide">Servicios</a>
+      <a href="#proceso" class="text-sm font-medium text-muted hover:text-text transition-colors tracking-wide">Proceso</a>
+      <a href="#contacto" class="text-sm font-medium text-muted hover:text-text transition-colors tracking-wide">Contacto</a>
+      <a
+        href="#contacto"
+        class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-text border border-border-color hover:border-gold-dim hover:text-gold transition-all duration-200 tracking-wide"
+      >
+        Hablemos
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('nav');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  // Scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      nav?.classList.add('backdrop-blur-md', 'border-b', 'border-border-color', 'bg-bg/80');
+    } else {
+      nav?.classList.remove('backdrop-blur-md', 'border-b', 'border-border-color', 'bg-bg/80');
+    }
+  });
+
+  // Mobile toggle
+  menuToggle?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+  });
+</script>
